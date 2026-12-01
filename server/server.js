@@ -13,6 +13,6 @@ app.use(express.json());
 app.use("/api", chatRoutes);
 
 const PORT = process.env.PORT || 4000;
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   app.listen(PORT, () => console.log(`Yasuke API running at http://localhost:${PORT}`));
 }
