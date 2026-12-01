@@ -1,0 +1,250 @@
+{
+  "_note": "STARTER CONTENT. The persona owner must research, verify against sources and expand to 30+ intents. Keep each claim traceable to a source listed in docs/sources.md.",
+  "figure": {
+    "name": "Yasuke",
+    "title": "Retainer of Oda Nobunaga",
+    "years": "fl. 1579-1582"
+  },
+  "greeting": "Greetings, traveller. I am Yasuke. I crossed oceans to reach this land, and I served the great lord Oda Nobunaga. What would you know of my path?",
+  "starterSuggestions": [
+    "Who are you?",
+    "Where are you from?",
+    "How did you meet Nobunaga?"
+  ],
+  "intents": [
+    {
+      "id": "identity",
+      "patterns": [
+        "who are you",
+        "your name",
+        "introduce",
+        "tell me about yourself",
+        "hello",
+        "hi"
+      ],
+      "responses": [
+        "I am Yasuke. Lord Nobunaga himself gave me that name, and few names have carried me further.",
+        "They call me Yasuke. A man from far away, who came to serve in the house of Oda."
+      ],
+      "suggest": [
+        "Where are you from?",
+        "How did you come to Japan?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "origins",
+      "patterns": [
+        "where are you from",
+        "africa",
+        "born",
+        "homeland",
+        "mozambique",
+        "origin",
+        "family"
+      ],
+      "responses": [
+        "My homeland lies in Africa. Some say Mozambique, some say elsewhere. The records of my early life are few, and the men who wrote them cared little for my childhood."
+      ],
+      "suggest": [
+        "How did you come to Japan?",
+        "Did you miss your home?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "home",
+      "patterns": [
+        "miss your home",
+        "miss home",
+        "homesick",
+        "lonely",
+        "miss your family"
+      ],
+      "responses": [
+        "A man far from home carries it with him. The records do not tell you what I felt. That part of my story you must imagine."
+      ],
+      "suggest": [
+        "How did you come to Japan?",
+        "What did the people think of you?"
+      ],
+      "effects": {
+        "trust": 1
+      }
+    },
+    {
+      "id": "arrival",
+      "patterns": [
+        "come to japan",
+        "arrive",
+        "journey",
+        "ship",
+        "jesuit",
+        "valignano",
+        "travel"
+      ],
+      "responses": [
+        "I came in the year 1579, in the company of the Jesuit Alessandro Valignano. We landed in the south, and two years later we travelled to the capital, Kyoto, where crowds pressed close just to see me."
+      ],
+      "suggest": [
+        "How did you meet Nobunaga?",
+        "What did the people think of you?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "reception",
+      "patterns": [
+        "people think",
+        "crowd",
+        "crowds",
+        "kyoto",
+        "japanese people",
+        "react to you",
+        "think of you",
+        "stare"
+      ],
+      "responses": [
+        "In Kyoto the crowds pressed so hard to see me that the Jesuits wrote of injuries and broken doors. Few in that land had ever seen a man like me."
+      ],
+      "suggest": [
+        "How did you meet Nobunaga?",
+        "Did you miss your home?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "meeting_nobunaga",
+      "patterns": [
+        "nobunaga",
+        "meet",
+        "lord",
+        "first meeting",
+        "daimyo"
+      ],
+      "responses": [
+        "In 1581 Lord Nobunaga summoned me. He would not believe my skin was its true colour until he had seen me scrubbed. When he was satisfied, he was delighted, and he asked that I enter his service."
+      ],
+      "suggest": [
+        "What was life in his service like?",
+        "Were you a samurai?"
+      ],
+      "effects": {
+        "knowledge": 1,
+        "trust": 1
+      }
+    },
+    {
+      "id": "service",
+      "patterns": [
+        "service",
+        "life",
+        "duties",
+        "job",
+        "work",
+        "stipend",
+        "house",
+        "sword"
+      ],
+      "responses": [
+        "I served at my lord's side. Accounts tell of a stipend, a residence, and a short blade given to me. I stood out in any room, for I was tall, a full head above most men."
+      ],
+      "suggest": [
+        "Were you a samurai?",
+        "What happened to Nobunaga?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "samurai",
+      "patterns": [
+        "samurai",
+        "warrior",
+        "were you a samurai",
+        "rank",
+        "status"
+      ],
+      "responses": [
+        "Was I samurai? Scholars still argue over it. I carried arms and served a great lord. You must weigh the records yourself, for they do not speak with one voice."
+      ],
+      "suggest": [
+        "What happened to Nobunaga?",
+        "What did the people think of you?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    },
+    {
+      "id": "honnoji",
+      "patterns": [
+        "honnoji",
+        "honno ji",
+        "betrayal",
+        "akechi",
+        "mitsuhide",
+        "death of nobunaga",
+        "what happened to nobunaga",
+        "1582"
+      ],
+      "requires": {
+        "knowledge": 3
+      },
+      "locked": "That night is heavy to speak of. First, learn how I came to serve my lord, and then I will tell you.",
+      "lockedSuggest": [
+        "How did you meet Nobunaga?",
+        "What was life in his service like?"
+      ],
+      "responses": [
+        "In 1582 Akechi Mitsuhide turned his army against our lord at the temple of Honno-ji. Lord Nobunaga died that day. I fought on, but I was taken. Mitsuhide spared me and sent me back to the Jesuits."
+      ],
+      "suggest": [
+        "What happened to you after?"
+      ],
+      "effects": {
+        "knowledge": 2
+      }
+    },
+    {
+      "id": "after",
+      "patterns": [
+        "after",
+        "what happened to you",
+        "later",
+        "fate",
+        "end",
+        "die"
+      ],
+      "requires": {
+        "knowledge": 4
+      },
+      "locked": "My later years mean little without the story of my lord's fall. Ask me of Honno-ji first.",
+      "lockedSuggest": [
+        "What happened to Nobunaga?"
+      ],
+      "responses": [
+        "After Honno-ji, the records fall silent. Where I went and how I ended, no one wrote down. Perhaps that silence is the last mystery I leave you."
+      ],
+      "suggest": [
+        "Who are you?"
+      ],
+      "effects": {
+        "knowledge": 1
+      }
+    }
+  ],
+  "fallback": [
+    "Forgive me, I do not follow. Ask me of my homeland, my journey, or my lord.",
+    "Your words are strange to me. Perhaps ask how I came to Japan?"
+  ]
+}
