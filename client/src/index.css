@@ -1,0 +1,23 @@
+/* Starter styles only. The UI owner should design a Yasuke-specific look (it must pass the swap test). */
+:root { --ink: #1d1a16; --paper: #f4efe6; --accent: #8c2f1b; --muted: #6b645a; --bubble: #fffaf2; font-family: system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.home { max-width: 640px; margin: 15vh auto; padding: 0 16px; text-align: center; }
+.primary { display: inline-block; margin-top: 16px; padding: 12px 20px; background: var(--accent); color: #fff; border-radius: 8px; text-decoration: none; }
+.chat { max-width: 720px; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding: 0 16px; }
+.chat-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #d9d0c1; }
+.progress { color: var(--muted); font-size: 0.9rem; }
+.log { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 85%; margin: 0; padding: 10px 14px; border-radius: 14px; line-height: 1.45; }
+.bubble.figure { background: var(--bubble); border: 1px solid #e5dccb; align-self: flex-start; }
+.bubble.user { background: var(--accent); color: #fff; align-self: flex-end; }
+.typing { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+.chips button { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.input { display: flex; gap: 8px; padding: 8px 0 16px; }
+.input input { flex: 1; padding: 12px; border: 1px solid #c9bfae; border-radius: 8px; font-size: 1rem; }
+.input button { padding: 12px 18px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; }
+button:disabled { opacity: 0.5; cursor: default; }
+.error { color: #a1000f; }
+:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }

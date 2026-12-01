@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { loadPersona, matchIntent, reply, meetsRequirements } from "../services/chatService.js";
+
+const persona = loadPersona();
+const first = () => 0; // always pick the first response, so tests are repeatable
+
+test("expected input: recognises a known question", () => {
+  assert.equal(matchIntent("Who are you?", persona.intents).id, "identity");
+  assert.equal(matchIntent("How did you meet Nobunaga", persona.intents).id, "meeting_nobunaga");
+});
+
+test("unexpected input: nonsense gets an in-character fallback, not a crash", () => {
+  const r = reply("asdfgh qwerty", {}, persona, first);
+  assert.equal(r.matched, false);
+  assert.ok(persona.fallback.includes(r.reply));
+  assert.ok(r.suggest.length > 0);
+});
+
+test("locked topic: Honno-ji stays locked until enough has been learned", () => {
+  const r = reply("tell me about honnoji", {}, persona, first);
+  assert.equal(r.intent, "honnoji");
+  assert.match(r.reply, /first/i);
+});
+
+test("unlocked topic: Honno-ji opens once knowledge is high enough", () => {
+  const r = reply("tell me about honnoji", { knowledge: 3 }, persona, first);
+  assert.match(r.reply, /Mitsuhide/);
+  assert.ok(r.state.knowledge > 3);
+});
+
+test("state: answering adds knowledge and records the topic", () => {
+  const r = reply("where are you from", {}, persona, first);
+  assert.equal(r.state.knowledge, 1);
+  assert.deepEqual(r.state.topics, ["origins"]);
+});
+
+test("persona: every suggestion leads somewhere (no dead ends)", () => {
+  const all = [...persona.starterSuggestions, ...persona.intents.flatMap((i) => [...(i.suggest || []), ...(i.lockedSuggest || [])])];
+  for (const s of all) assert.ok(matchIntent(s, persona.intents), `suggestion "${s}" matches no intent`);
+});
+
+test("requirements helper", () => {
+  assert.equal(meetsRequirements({ knowledge: 2 }, { knowledge: 2 }), true);
+  assert.equal(meetsRequirements({ knowledge: 2 }, {}), false);
+});
