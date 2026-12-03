@@ -276,7 +276,7 @@
     },
     {
       "id": "after",
-      "label": "After: unknown",
+      "label": "1582 onward: lost to the record",
       "intents": [
         "after"
       ]
