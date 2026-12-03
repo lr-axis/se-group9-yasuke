@@ -1,22 +1,31 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Shows the conversation, newest at the bottom, with a typing indicator.
+ * The conversation, newest at the bottom, with a typing indicator while Yasuke replies.
  * @param {{ messages: {from:"user"|"figure", text:string}[], typing: boolean }} props
  */
 export default function MessageLog({ messages, typing }) {
   const end = useRef(null);
-  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, typing]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, typing]);
   return (
-    <section className="log" aria-live="polite" aria-label="Conversation">
-      {messages.map((m, i) => (
-        <p key={i} className={`bubble ${m.from}`}>
-          <span className="sr-only">{m.from === "user" ? "You: " : "Yasuke: "}</span>
-          {m.text}
-        </p>
-      ))}
-      {typing && <p className="bubble figure typing" aria-label="Yasuke is typing">...</p>}
+    <div className="log" aria-live="polite">
+      {messages.map((m, i) =>
+        m.from === "figure" ? (
+          <div key={i} className="figure-msg">
+            <span className="who">Yasuke</span>
+            <p className="bubble figure">{m.text}</p>
+          </div>
+        ) : (
+          <p key={i} className="bubble user"><span className="sr-only">You: </span>{m.text}</p>
+        )
+      )}
+      {typing && (
+        <div className="figure-msg">
+          <span className="who">Yasuke</span>
+          <p className="bubble figure typing" aria-label="Yasuke is thinking"><span /><span /><span /></p>
+        </div>
+      )}
       <div ref={end} />
-    </section>
+    </div>
   );
 }
