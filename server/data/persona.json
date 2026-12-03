@@ -2,7 +2,7 @@
   "_note": "STARTER CONTENT. The persona owner must research, verify against sources and expand to 30+ intents. Keep each claim traceable to a source listed in docs/sources.md.",
   "figure": {
     "name": "Yasuke",
-    "title": "Retainer of Oda Nobunaga",
+    "title": "Retainer to Oda Nobunaga, 1581-1582",
     "years": "fl. 1579-1582"
   },
   "greeting": "Greetings, traveller. I am Yasuke. I crossed oceans to reach this land, and I served the great lord Oda Nobunaga. What would you know of my path?",
@@ -246,5 +246,40 @@
   "fallback": [
     "Forgive me, I do not follow. Ask me of my homeland, my journey, or my lord.",
     "Your words are strange to me. Perhaps ask how I came to Japan?"
+  ],
+  "eras": [
+    {
+      "id": "arrival",
+      "label": "1579 Arrival",
+      "intents": [
+        "origins",
+        "home",
+        "arrival",
+        "reception"
+      ]
+    },
+    {
+      "id": "nobunaga",
+      "label": "1581 Nobunaga",
+      "intents": [
+        "meeting_nobunaga",
+        "service",
+        "samurai"
+      ]
+    },
+    {
+      "id": "honnoji",
+      "label": "1582 Honno-ji",
+      "intents": [
+        "honnoji"
+      ]
+    },
+    {
+      "id": "after",
+      "label": "After: unknown",
+      "intents": [
+        "after"
+      ]
+    }
   ]
 }
