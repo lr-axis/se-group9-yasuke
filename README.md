@@ -6,7 +6,7 @@ BU Software Engineering 2026/27, Coursework 1 (Group 9): a web-based conversatio
 - **Back end:** Express in `server/`
 - **Conversation engine:** our own JSON persona (`server/data/persona.json`) plus matching logic (`server/services/chatService.js`). No LLM in the core.
 
-**Live version:** https://se-group9-yasuke.vercel.app (redeploys automatically when `main` changes).
+**Live version:** https://se-group9-yasuke.vercel.app (published by Luca after changes are merged into `main`).
 
 ## Run it (two terminals)
 
