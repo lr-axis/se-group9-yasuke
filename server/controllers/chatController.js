@@ -12,7 +12,6 @@ export function getFigure(req, res) {
     ...persona.figure,
     greeting: persona.greeting,
     suggest: persona.starterSuggestions,
-    eras: persona.eras || [],
   });
 }
 

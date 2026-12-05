@@ -57,6 +57,9 @@ On GitHub, click **Compare & pull request**. In the description write what you c
 
 Open the pull request, click **Files changed**, read it, leave at least one real comment (a question, a suggestion, or what you liked), then **Approve**. The author merges. Run `npm test` in `server/` before approving anything that touches the server.
 
+## Getting your change onto the live app
+The live app (https://se-group9-yasuke.vercel.app) does not update by itself when you merge. After your pull request is merged, message the group and Luca publishes it.
+
 ## If two people changed the same lines (merge conflict)
 
 GitHub shows `<<<<<<<`, `=======`, `>>>>>>>` around both versions. Keep the right version, delete the markers, commit. Pull from `main` often and conflicts stay rare.

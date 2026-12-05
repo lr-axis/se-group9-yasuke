@@ -44,10 +44,3 @@ test("requirements helper", () => {
   assert.equal(meetsRequirements({ knowledge: 2 }, { knowledge: 2 }), true);
   assert.equal(meetsRequirements({ knowledge: 2 }, {}), false);
 });
-
-test("persona: every era points at real intents, and every intent has an era", () => {
-  const ids = new Set(persona.intents.map((i) => i.id));
-  const inEra = new Set(persona.eras.flatMap((e) => e.intents));
-  for (const id of inEra) assert.ok(ids.has(id), `era lists unknown intent "${id}"`);
-  for (const id of ids) if (id !== "identity") assert.ok(inEra.has(id), `intent "${id}" belongs to no era`);
-});
