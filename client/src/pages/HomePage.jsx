@@ -1,14 +1,15 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
-/** Landing page: who Yasuke is and who this experience is for. */
+/** Intro screen: who Yasuke is, then into the conversation. */
 export default function HomePage() {
-  useEffect(() => { document.title = "Speak with Yasuke"; }, []);
+  useEffect(() => { document.title = "Conversations with Yasuke"; }, []);
   return (
-    <main className="home">
-      <h1>Speak with Yasuke</h1>
-      <p>Meet the African man who crossed the world and served the warlord Oda Nobunaga in 1580s Japan.</p>
-      <Link className="primary" to="/chat">Begin the conversation</Link>
+    <main className="intro">
+      <div className="portrait big" role="img" aria-label="Portrait of Yasuke"><span aria-hidden="true">弥助</span></div>
+      <h1>Conversations with Yasuke</h1>
+      <p>In 1581 an African man walked into the court of Oda Nobunaga, the most powerful warlord in Japan, and entered his service. Ask him how.</p>
+      <Link className="primary" to="/chat">Start the conversation</Link>
     </main>
   );
 }
