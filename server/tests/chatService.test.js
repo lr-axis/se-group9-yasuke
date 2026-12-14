@@ -51,3 +51,11 @@ test("persona: every era points at real intents, and every intent has an era", (
   for (const id of inEra) assert.ok(ids.has(id), `era lists unknown intent "${id}"`);
   for (const id of ids) if (id !== "identity") assert.ok(inEra.has(id), `intent "${id}" belongs to no era`);
 });
+
+test("trust: the home topic stays locked until trust is earned", () => {
+  const locked = reply("do you miss home", {}, persona, first);
+  assert.match(locked.reply, /stranger/);
+
+  const unlocked = reply("do you miss home", { trust: 1 }, persona, first);
+  assert.doesNotMatch(unlocked.reply, /stranger/);
+});
