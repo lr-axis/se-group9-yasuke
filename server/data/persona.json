@@ -58,6 +58,9 @@
     },
     {
       "id": "home",
+      "requires": { "trust": 1 },
+      "locked": "That is not something I share with a stranger. Ask me first how I came to serve my lord.",
+      "lockedSuggest": ["How did you meet Nobunaga?"],
       "patterns": [
         "miss your home",
         "miss home",
