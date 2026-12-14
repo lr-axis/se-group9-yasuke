@@ -25,3 +25,21 @@ test("POST /api/chat rejects an empty message with 400", async () => {
   const r = await fetch(`${base}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "  " }) });
   assert.equal(r.status, 400);
 });
+
+test("POST /api/chat rejects a message over 300 characters with 400", async () => {
+  const r = await fetch(`${base}/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "a".repeat(301) }),
+  });
+  assert.equal(r.status, 400);
+});
+
+test("POST /api/chat rejects malformed state with 400", async () => {
+  const r = await fetch(`${base}/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "hello", state: [] }), // an array is not valid state
+  });
+  assert.equal(r.status, 400);
+});
