@@ -58,3 +58,11 @@ test("regression (T18): unscripted questions reach the right intent", () => {
   // the macron in Honnō-ji used to be stripped as punctuation, so nothing matched
   assert.equal(reply("What happened at Honnō-ji?", { knowledge: 3 }, persona, first).intent, "honnoji");
 });
+
+test("trust: the home topic stays locked until trust is earned", () => {
+  const locked = reply("do you miss home", {}, persona, first);
+  assert.match(locked.reply, /stranger/);
+
+  const unlocked = reply("do you miss home", { trust: 1 }, persona, first);
+  assert.doesNotMatch(unlocked.reply, /stranger/);
+});
