@@ -52,6 +52,13 @@ test("persona: every era points at real intents, and every intent has an era", (
   for (const id of ids) if (id !== "identity") assert.ok(inEra.has(id), `intent "${id}" belongs to no era`);
 });
 
+test("regression (T18): unscripted questions reach the right intent", () => {
+  // "hi" used to match the start of "him", so this got a greeting instead of Honno-ji
+  assert.equal(reply("Why did Mitsuhide betray him?", { knowledge: 3 }, persona, first).intent, "honnoji");
+  // the macron in Honnō-ji used to be stripped as punctuation, so nothing matched
+  assert.equal(reply("What happened at Honnō-ji?", { knowledge: 3 }, persona, first).intent, "honnoji");
+});
+
 test("trust: the home topic stays locked until trust is earned", () => {
   const locked = reply("do you miss home", {}, persona, first);
   assert.match(locked.reply, /stranger/);

@@ -20,7 +20,8 @@ export function loadPersona(path = new URL("../data/persona.json", import.meta.u
  * @returns {string}
  */
 export function normalise(text) {
-  return ` ${text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()} `;
+  const plain = text.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // "Honnō-ji" -> "Honno-ji"
+  return ` ${plain.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()} `;
 }
 
 /**
@@ -37,7 +38,8 @@ export function matchIntent(message, intents) {
   let bestScore = 0;
   for (const intent of intents) {
     const score = intent.patterns.reduce(
-      (sum, p) => (text.includes(` ${p} `) || text.includes(` ${p}`) ? sum + p.split(" ").length : sum),
+            // whole words only, so the pattern "hi" no longer matches "him" or "history"
+      (sum, p) => (text.includes(` ${p} `) ? sum + p.split(" ").length : sum),
       0
     );
     if (score > bestScore) {
