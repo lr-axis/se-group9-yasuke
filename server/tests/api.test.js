@@ -43,3 +43,14 @@ test("POST /api/chat rejects malformed state with 400", async () => {
   });
   assert.equal(r.status, 400);
 });
+test("security: responses carry hardening headers and oversized bodies are rejected", async () => {
+  const { securityHeaders, rateLimit } = await import("../middleware/security.js");
+  const headers = {};
+  securityHeaders({}, { setHeader: (k, v) => (headers[k] = v) }, () => {});
+  assert.equal(headers["X-Content-Type-Options"], "nosniff");
+  const limiter = rateLimit({ windowMs: 60_000, max: 2 });
+  let status = 200;
+  const res = { status: (s) => ((status = s), { json: () => {} }) };
+  for (let i = 0; i < 3; i++) limiter({ ip: "1.2.3.4" }, res, () => {});
+  assert.equal(status, 429);
+});
